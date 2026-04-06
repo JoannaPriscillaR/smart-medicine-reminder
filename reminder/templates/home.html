@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Medicine Reminder</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff, #f8fafc);
+            color: #1e293b;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8, #1e40af);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 48px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-top: 15px;
+            opacity: 0.95;
+        }
+
+        .main-container {
+            width: 92%;
+            max-width: 1200px;
+            margin: -40px auto 40px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 30px;
+            color: #1d4ed8;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        form p {
+            margin: 0;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, textarea, select, button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 16px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .schedule-box {
+            border-radius: 18px;
+            padding: 20px;
+            color: #0f172a;
+            min-height: 220px;
+        }
+
+        .morning {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+
+        .afternoon {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        }
+
+        .night {
+            background: linear-gradient(135deg, #ddd6fe, #c4b5fd);
+        }
+
+        .schedule-box h3 {
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .medicine-item {
+            background: rgba(255,255,255,0.7);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .medicine-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .medicine-list {
+            margin-top: 20px;
+        }
+
+        .medicine-card {
+            background: #eff6ff;
+            border-left: 6px solid #2563eb;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .medicine-card p {
+            margin: 8px 0;
+        }
+
+        .btn-group {
+            margin-top: 12px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .edit-btn {
+            background: #16a34a;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .empty {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .top-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .feature-card h4 {
+            margin: 10px 0 8px;
+            color: #1d4ed8;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>Smart Medicine Reminder</h1>
+        <p>Stay healthy, stay on time, and manage your daily medicines easily.</p>
+    </div>
+
+    <div class="main-container">
+
+        <div class="top-features">
+            <div class="feature-card">
+                <h4>Easy Tracking</h4>
+                <p>Add and manage your medicines in one place.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Daily Schedule</h4>
+                <p>View medicines by morning, afternoon, and night.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Reminder Ready</h4>
+                <p>Keep the page open and receive timely reminder alerts.</p>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title">Add Medicine</div>
+            <div class="subtitle">Enter medicine details to build your daily health schedule.</div>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Add Medicine</button>
+            </form>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title">Today's Schedule</div>
+            <div class="subtitle">Your medicines are organized based on the time of day.</div>
+
+            <div class="schedule-grid">
+                <div class="schedule-box morning">
+                    <h3>🌅 Morning</h3>
+                    {% for med in morning_medicines %}
+                        <div class="medicine-item">
+                            <strong>{{ med.name }}</strong>
+                            Dosage: {{ med.dosage }}<br>
+                            Time: {{ med.time_to_take|time:"H:i" }}
+                        </div>
+                    {% empty %}
+                        <p class="empty">No morning medicines.</p>
+                    {% endfor %}
+                </div>
+
+                <div class="schedule-box afternoon">
+                    <h3>☀️ Afternoon</h3>
+                    {% for med in afternoon_medicines %}
+                        <div class="medicine-item">
+                            <strong>{{ med.name }}</strong>
+                            Dosage: {{ med.dosage }}<br>
+                            Time: {{ med.time_to_take|time:"H:i" }}
+                        </div>
+                    {% empty %}
+                        <p class="empty">No afternoon medicines.</p>
+                    {% endfor %}
+                </div>
+
+                <div class="schedule-box night">
+                    <h3>🌙 Night</h3>
+                    {% for med in night_medicines %}
+                        <div class="medicine-item">
+                            <strong>{{ med.name }}</strong>
+                            Dosage: {{ med.dosage }}<br>
+                            Time: {{ med.time_to_take|time:"H:i" }}
+                        </div>
+                    {% empty %}
+                        <p class="empty">No night medicines.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title">All Medicines</div>
+            <div class="subtitle">You can edit or delete medicines anytime.</div>
+
+            <div class="medicine-list">
+                {% for med in medicines %}
+                    <div class="medicine-card" data-name="{{ med.name }}" data-time="{{ med.time_to_take|time:'H:i' }}">
+                        <p><strong>Name:</strong> {{ med.name }}</p>
+                        <p><strong>Dosage:</strong> {{ med.dosage }}</p>
+                        <p><strong>Time:</strong> {{ med.time_to_take|time:"H:i" }}</p>
+                        <p><strong>Notes:</strong> {{ med.notes }}</p>
+
+                        <div class="btn-group">
+                            <a href="{% url 'edit_medicine' med.id %}" class="edit-btn">Edit</a>
+                            <a href="{% url 'delete_medicine' med.id %}" class="delete-btn">Delete</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="empty">No medicines added yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let remindedMedicines = {};
+
+        function playAlarm() {
+            const audio = new Audio("https://www.soundjay.com/buttons/beep-01a.mp3");
+            audio.play().catch(() => {});
+        }
+
+        function showBrowserNotification(message) {
+            if ("Notification" in window) {
+                if (Notification.permission === "granted") {
+                    new Notification("Medicine Reminder", {
+                        body: message
+                    });
+                }
+            }
+        }
+
+        function requestPermission() {
+            if ("Notification" in window && Notification.permission !== "granted") {
+                Notification.requestPermission();
+            }
+        }
+
+        function checkReminder() {
+            const now = new Date();
+            const currentTime = now.toTimeString().slice(0, 5);
+
+            const cards = document.querySelectorAll(".medicine-card");
+
+            cards.forEach(card => {
+                const name = card.getAttribute("data-name");
+                const time = card.getAttribute("data-time");
+                const key = name + "_" + time;
+
+                if (time === currentTime && !remindedMedicines[key]) {
+                    alert("Time to take: " + name);
+                    showBrowserNotification("Time to take: " + name);
+                    playAlarm();
+                    remindedMedicines[key] = true;
+                }
+            });
+        }
+
+        requestPermission();
+        setInterval(checkReminder, 10000);
+    </script>
+
+</body>
+</html>
